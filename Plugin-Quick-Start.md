@@ -60,7 +60,7 @@ IFeature implementation is minimalistically everything you need from Wurm Assist
 
 However, Wurm Assistant comes with a few very useful tools to make your life much easier. Consider trying them!
 
-#### Hints to avoid some major headaches
+#### Avoiding some major headaches
 
 * Be sure to use nuget packages at the same version, as the rest of the app.
 * Access core interfaces from GUI thread only, they are not thread safe (except if clearly stated so!).

@@ -62,9 +62,29 @@ However, Wurm Assistant comes with a few very useful tools to make your life muc
 
 #### Leveraging Dependency Injection
 
-Under the hood, Wurm Assistant is powered by Ninject. 
+Under the hood, Wurm Assistant is powered by Ninject. If you are familiar with dependency injection, you can leverage this. There is a convention in place, which will register into the kernel all types decorated with KernelBindAttribute. Binding can be further customized with KernelHint.
+
+3 basic customizations are in place:
+
+* KernelHint.Transient - default binding, every time a type is requested, a new object is created.
+* KernelHint.Singleton - Kernel will create just one instance and inject it into all requestors.
+* KernelHint.FactoryProxy - intended for interfaces, registers them using Ninject.Extensions.Factory convention. If you need to create a bound type at runtime, on demand etc., this is one of the better ways.
+
+Kernel will bind the decorated class, it's base classes (including abstract) and all implemented interfaces. Furthermore, each binding is named with FullName of the class type, so you can bind many classes to same interface, then inject specific implementations of your choice to specific classes, by using NamedAttribute (from Ninject library) on a constructor param.
+
+However, you are not in any way forced to stick with these conventions. IAreaConfig (described below) can be used to customize your bindings as you see fit.
 
 #### Leveraging Wurm Assistant core components
+
+##### IAreaConfig
+
+If you're a fan of dependency injection, by creating a public class anywhere within your plugin and making it implement IAreaConfig, you can customize Kernel bindings as you see fit. You get access to the complete IKernel. However keep in mind, execution of IAreaConfigs is completely arbitrary, so stick to Bind() and avoid Get().
+
+##### IWurmApi
+
+By far the most useful service within the core toolkit. Use WurmApi to do things like querying game logs, observing new log events or getting some info about game characters (like current server or skill levels).
+
+IWurmApi is the only service, that's guaranteed to be thread safe. Furthermore, **all** events on the API are automatically marshalled to the gui thread, handling them will not block WurmApi, throwing exceptions from them will not crash WurmApi. Api is also decently documented, so feel free to explore. Api has a big suite of tests, which help ensure it works as expected.
 
 ##### IWurmAssistantDataDirectory
 
@@ -91,14 +111,18 @@ IPersistentContextProvider can be used to create an IPersistentContext for your 
 
 Note that IPersistentContextProvider of any particular name, can only be created once (it's a sanity-check). It is thus recommended to create a new class, marked with [KernelBind(BindingHint.Singleton)]. This class should be constructor injected with IPersistentContextProvider and serve as your manager (context) of all persistent data. A good example of this is MainDataContext (AldursLab.WurmAssistant3.Areas.Main.Data). Other areas may also have been refactored to use this approach.
 
-Your objects should implement INotifyPropertyChanged, as been previously mentioned. This interface
+Your objects should implement INotifyPropertyChanged, as been previously mentioned. This interface is tracked by autosaver, any change will schedule the object to be saved on next window (defaults to 15 second intervals). Actual values of properties are not being read, so it does not matter how the event is triggered from within. However, implementing the interface correctly may help with, for example, databinding to the GUI.
 
 ##### ISoundManager
 
 ISoundManager can be used to manage, choose and play sound files. For example, a ChooseSound() method will show a user dialog and return a sound chosen by user. Sounds are identified by GUID ID, so it's possible to persist them and reload on next launch.
+
+
 
 ##### IDisposable
 
 While not part of Wurm Assistant API itself, IDisposable is smartly handled by Kernel and is a perfect way to run some "on application closing" code.
 
 Kernel handles the order of disposing all references, so you are (mostly) safe to call any other API's within Dispose, those objects have not yet been cleaned up! Why "mostly"? I'm assuming you are only using constructor injection. For other kinds, your mileage may vary.
+
+-- under construction --

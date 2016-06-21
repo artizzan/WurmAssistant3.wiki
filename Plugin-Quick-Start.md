@@ -60,6 +60,14 @@ IFeature implementation is minimalistically everything you need from Wurm Assist
 
 However, Wurm Assistant comes with a few very useful tools to make your life much easier. Consider trying them!
 
+#### Hints to avoid some major headaches
+
+* Be sure to use nuget packages at the same version, as the rest of the app.
+* Access core interfaces from GUI thread only, they are not thread safe (except if clearly stated so!).
+* Delegate large chunks of work or web requests, to threadpool tasks or use async methods. Blocking GUI thread will block entire Wurm Assistant!
+* Your plugin should never directly reference WurmAssistant project.
+* You can use WinForms and WPF, other Gui frameworks may work but are not directly supported.
+
 #### Leveraging Dependency Injection
 
 Under the hood, Wurm Assistant is powered by Ninject. If you are familiar with dependency injection, you can leverage this. There is a convention in place, which will register into the kernel all types decorated with KernelBindAttribute. Binding can be further customized with KernelHint.
@@ -78,9 +86,13 @@ However, you are not in any way forced to stick with these conventions. IAreaCon
 
 ##### IAreaConfig
 
+Requires reference to Kernel nuget.
+
 If you're a fan of dependency injection, by creating a public class anywhere within your plugin and making it implement IAreaConfig, you can customize Kernel bindings as you see fit. You get access to the complete IKernel. However keep in mind, execution of IAreaConfigs is completely arbitrary, so stick to Bind() and avoid Get().
 
 ##### IWurmApi
+
+Requires reference to WurmApi project.
 
 By far the most useful service within the core toolkit. Use WurmApi to do things like querying game logs, observing new log events or getting some info about game characters (like current server or skill levels).
 
@@ -117,7 +129,13 @@ Your objects should implement INotifyPropertyChanged, as been previously mention
 
 ISoundManager can be used to manage, choose and play sound files. For example, a ChooseSound() method will show a user dialog and return a sound chosen by user. Sounds are identified by GUID ID, so it's possible to persist them and reload on next launch.
 
+##### Caliburn Micro MVVM Framework
 
+todo
+
+##### IMessageBus
+
+todo
 
 ##### IDisposable
 
@@ -126,3 +144,7 @@ While not part of Wurm Assistant API itself, IDisposable is smartly handled by K
 Kernel handles the order of disposing all references, so you are (mostly) safe to call any other API's within Dispose, those objects have not yet been cleaned up! Why "mostly"? I'm assuming you are only using constructor injection. For other kinds, your mileage may vary.
 
 -- under construction --
+
+#### Need more info?
+
+This documentation, as well as plugin support, is far from complete. If you feel something is missing, let me know and it will be improved!

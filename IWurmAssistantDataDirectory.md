@@ -1,0 +1,1 @@
+This simple interface will return a root data folder path (full path) for Wurm Assistant. If you need some file system space for your plugin data, start here. It is recommended to put any custom data into *[[Data Directory|Data Directory]]\PluginData\\YourPluginName\\[random Id]\\* to avoid potential path clashes with other plugins.

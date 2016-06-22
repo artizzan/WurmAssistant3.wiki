@@ -1,5 +1,10 @@
 Requires reference to WurmApi project.
 
-By far the most useful service within the core toolkit. Use WurmApi to do things like querying game logs, observing new log events or getting some info about game characters (like current server or skill levels).
+Use IWurmApi to leverage the same utilities used by core wurm assistant features, to power timers, triggers, granger and all other goodies. You can do things like querying game logs, observing new log events or getting some info about game characters (like current server or skill levels).
 
-IWurmApi is the only service, that's guaranteed to be thread safe. Furthermore, **all** events on the API are automatically marshalled to the gui thread, handling them will not block WurmApi, throwing exceptions from them will not crash WurmApi. Api is also decently documented, so feel free to explore. Api has a big suite of tests, which help ensure it works as expected.
+Most important characteristics:
+
+* IWurmApi is guaranteed to be thread safe. 
+* **all** events on the API are automatically marshalled to the GUI thread, handling them will not block WurmApi, throwing exceptions from them will not crash WurmApi. 
+* Decently documented through xml-doc, try it out! 
+* Big suite of tests helps ensure correctness of most features. Note that most of them are integration tests and can fail on an off chance. Rerun to be sure it's really an error.

@@ -88,67 +88,6 @@ However, you are not in any way forced to stick with these conventions. IAreaCon
 1. [[IMessageBus|IMessageBus]]
 1. [[IDisposable|IDisposable]]
 
-##### IAreaConfig
+#### Need more docs? More API's?
 
-Requires reference to Kernel nuget.
-
-If you're a fan of dependency injection, by creating a public class anywhere within your plugin and making it implement IAreaConfig, you can customize Kernel bindings as you see fit. You get access to the complete IKernel. However keep in mind, execution of IAreaConfigs is completely arbitrary, so stick to Bind() and avoid Get().
-
-##### IWurmApi
-
-Requires reference to WurmApi project.
-
-By far the most useful service within the core toolkit. Use WurmApi to do things like querying game logs, observing new log events or getting some info about game characters (like current server or skill levels).
-
-IWurmApi is the only service, that's guaranteed to be thread safe. Furthermore, **all** events on the API are automatically marshalled to the gui thread, handling them will not block WurmApi, throwing exceptions from them will not crash WurmApi. Api is also decently documented, so feel free to explore. Api has a big suite of tests, which help ensure it works as expected.
-
-##### IWurmAssistantDataDirectory
-
-This simple interface will return a root data folder path (full path) for Wurm Assistant. If you need some file system space for your plugin data, start here. It is recommended to put any custom data into *[[Data Directory|Data Directory]]\PluginData\\YourPluginName\\[random Id]\\* to avoid potential path clashes with other plugins.
-
-##### IPersistentContextProvider
-
-If you'd like, Wurm Assistant comes with it's own no-sql persistence solution. This solution has following advantages:
-
-* Auto saving changes in your model (can be disabled and manually controlled).
-* Automatic change tracking via INotifyPropertyChanged, INotifyCollectionChanged, including on arbitrarily deep object trees (consult [Notify](https://github.com/buunguyen/notify) for full support reference).
-* Resilient to system crashes.
-* Uses simple and powerful Json.Net for serializing arbitrarily complex classes.
-
-It also has a few disadvantages:
-
-* It's in-memory, all data is constantly loaded and only periodically persisted.
-* Auto saving is done on GUI thread, modifications to the same object from other threads are thus not thread safe, even if you fully synchronize the object itself. You can however use lock-free consistency approaches.
-* It is different from [insert your favorite persistence solution]. ;) 
-
-How to use it?
-
-IPersistentContextProvider can be used to create an IPersistentContext for your plugin. This context can then create named collections, which themselves can hold individual persisted objects of your class definition.
-
-Note that IPersistentContextProvider of any particular name, can only be created once (it's a sanity-check). It is thus recommended to create a new class, marked with [KernelBind(BindingHint.Singleton)]. This class should be constructor injected with IPersistentContextProvider and serve as your manager (context) of all persistent data. A good example of this is MainDataContext (AldursLab.WurmAssistant3.Areas.Main.Data). Other areas may also have been refactored to use this approach.
-
-Your objects should implement INotifyPropertyChanged, as been previously mentioned. This interface is tracked by autosaver, any change will schedule the object to be saved on next window (defaults to 15 second intervals). Actual values of properties are not being read, so it does not matter how the event is triggered from within. However, implementing the interface correctly may help with, for example, databinding to the GUI.
-
-##### ISoundManager
-
-ISoundManager can be used to manage, choose and play sound files. For example, a ChooseSound() method will show a user dialog and return a sound chosen by user. Sounds are identified by GUID ID, so it's possible to persist them and reload on next launch.
-
-##### Caliburn Micro MVVM Framework
-
-todo
-
-##### IMessageBus
-
-todo
-
-##### IDisposable
-
-While not part of Wurm Assistant API itself, IDisposable is smartly handled by Kernel and is a perfect way to run some "on application closing" code.
-
-Kernel handles the order of disposing all references, so you are (mostly) safe to call any other API's within Dispose, those objects have not yet been cleaned up! Why "mostly"? I'm assuming you are only using constructor injection. For other kinds, your mileage may vary.
-
--- under construction --
-
-#### Need more info?
-
-This documentation, as well as plugin support, is far from complete. If you feel something is missing, let me know and it will be improved!
+Only some of the WA components are available for plugins. However, if you'd like something specific, eg. an API to timers feature, feel free to request! We may be able to work something out.

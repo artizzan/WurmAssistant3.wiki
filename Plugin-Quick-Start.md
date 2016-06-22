@@ -89,6 +89,13 @@ Here is a list of most important build-in services you may find useful.
 1. [[Caliburn Micro|Caliburn Micro]]
 1. [[IMessageBus|IMessageBus]]
 1. [[IDisposable|IDisposable]]
+1. [[ILogger|ILogger]]
+1. [[IKernelConfig|IKernelConfig]]
+1. [[IConsoleArgs|IConsoleArgs]]
+1. [[IProcessStarter|IProcessStarter]]
+1. [[IWurmAssistantConfig|IWurmAssistantConfig]]
+1. [[ITimerFactory|ITimerFactory]]
+1. [[ITrayPopups|ITrayPopups]]
 
 #### Need more docs? More API's?
 

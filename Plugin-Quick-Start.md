@@ -71,13 +71,15 @@ Under the hood, Wurm Assistant is powered by Ninject. If you are familiar with d
 
 * KernelHint.Transient - default binding, every time a type is requested, a new object is created.
 * KernelHint.Singleton - Kernel will create just one instance and inject it into all requestors.
-* KernelHint.FactoryProxy - intended for interfaces, registers them using Ninject.Extensions.Factory convention. If you need to create a bound type at runtime, on demand etc., this is one of the better ways.
+* KernelHint.FactoryProxy - intended for interfaces, registers them using Ninject.Extensions.Factory convention. If you need to create a registered type at runtime, this is one of the better ways.
 
-Kernel will bind the decorated class, it's base classes (including abstract) and all implemented interfaces. Furthermore, each binding is named with FullName of the class type, so you can bind many classes to same interface, then inject specific implementations of your choice to specific classes, by using NamedAttribute (from Ninject library) on a constructor param.
+Kernel will bind the decorated class, it's base classes (including abstract) and all implemented interfaces. Furthermore, each binding is named with FullName of the class type, so you can bind many classes to same interface, then inject specific implementations of your choice to specific classes, by for example using NamedAttribute (from Ninject library) on a constructor param.
 
-However, you are not in any way forced to stick with these conventions. IAreaConfig (described below) can be used to customize your bindings as you see fit.
+However, you are not in any way forced to stick with these conventions. [[IAreaConfig|IAreaConfig]] can be used to customize your bindings as you see fit.
 
-#### Leveraging Wurm Assistant core components
+#### Leveraging Wurm Assistant core services
+
+Here is a list of most important build-in services you may find useful.
 
 1. [[IAreaConfig|IAreaConfig]]
 1. [[IWurmApi|IWurmApi]]

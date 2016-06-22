@@ -1,20 +1,20 @@
 #### What is a Wurm Assistant Plugin?
 
-Wurm Assistant's core features are part of the application itself. You could just add another [[Area|Area]] to the source code itself and compile your own special version of Wurm Assistant.
+Wurm Assistant's core features are part of the application itself. So you could just add another [[Area|Area]] to the source code and compile your own special version of Wurm Assistant.
 
 However, there is also a special plugin loading system, which will runtime-load any DLL's from folders under:
 
 [[Data Directory|Data Directory]]\\Plugins\\\*\\*.dll
 
-This enables you to share your plugin with friends, without having to request a pull on the master github repository.
+This enables you to share your plugin, without having to request a pull on the master github repository.
 
-This guide will show you, how to create such a plugin.
+This guide will show you, how to create such a plugin and how to leverage some handy services provided by the core Wurm Assistant.
 
 #### Getting started
 
-I'm assuming you have already obtained Visual Studio, cloned the repository, built and launched the app from the source code. 
+Assuming you have already obtained Visual Studio, cloned the repository, successfully built and launched the app from the source code. 
 
-There is a sample plugin available in the source, at *src\Apps\WurmAssistant\WurmAssistant3.Areas.SamplePlugin*
+Easiest way is by example. There is a sample plugin available within the source, at *src\Apps\WurmAssistant\WurmAssistant3.Areas.SamplePlugin*
 
 1. Build the plugin and then navigate to the bin folder, where the DLL and other files have been produced.
 2. Copy these files to the plugins folder at Wurm Assistant [[Data Directory|Data Directory]], remember to put them into a nested folder called for example *SamplePlugin*.
@@ -25,18 +25,11 @@ There is a sample plugin available in the source, at *src\Apps\WurmAssistant\Wur
 
 ##### Create your plugin library
 
-Your first step should be creation of a new C# Code Library. You don't need to follow any special convention to make it work, however I'd recommend stick the current one.
-
-Current convention: 
-
-1. Place the project under *src\\Apps\\WurmAssistant*\YourAreaName
-2. Name it AldursLab.WurmAssistant3.Areas.YourAreaName and set default namespace to same value.
+Your first step should be creation of a new C# Code Library. You don't need to follow any special convention to make it work, except to put it under *src\\Apps\\WurmAssistant\\YourAreaName*. Also try to give this assembly some unique name and default namespace, to avoid potential conflicts.
 
 ##### Reference WurmAssistant3.Contracts
 
 WurmAssistant3.Contracts contains the types intended to be used across plugins, this includes essential interfaces, various utilities and api's of the core features, if available.
-
-Reference this project.
 
 ##### Create your feature
 
@@ -52,7 +45,9 @@ Name - will be used as the tooltip of the button.
 Icon - will be used as an icon of the button.
 InitAsync() - this special method is called right after feature is plugged into toolbox. It can be used to "start" your feature asynchronously, without blocking the rest of Wurm Assistant. You can of course ignore this method (Just return a Task.FromResult(true)) and use your own preferred logic, eg. a timer.
 
-Additionally, if you'd like your plugin to do something, while Wurm Assistant is closing, simply implement IDisposable.
+Additionally, if you'd like your plugin to do some cleanup on Wurm Assistant closing, simply implement IDisposable. Dispose() will be called for you, in a smart way.
+
+You can have multiple features within one plugin.
 
 ##### Build your feature the way you see fit!
 
@@ -83,6 +78,13 @@ Kernel will bind the decorated class, it's base classes (including abstract) and
 However, you are not in any way forced to stick with these conventions. IAreaConfig (described below) can be used to customize your bindings as you see fit.
 
 #### Leveraging Wurm Assistant core components
+
+1. [[IAreaConfig|IAreaConfig]]
+1. [[IAreaConfig|IAreaConfig]]
+1. [[IAreaConfig|IAreaConfig]]
+1. [[IAreaConfig|IAreaConfig]]
+1. [[IAreaConfig|IAreaConfig]]
+1. [[IAreaConfig|IAreaConfig]]
 
 ##### IAreaConfig
 

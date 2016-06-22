@@ -80,11 +80,13 @@ However, you are not in any way forced to stick with these conventions. IAreaCon
 #### Leveraging Wurm Assistant core components
 
 1. [[IAreaConfig|IAreaConfig]]
-1. [[IAreaConfig|IAreaConfig]]
-1. [[IAreaConfig|IAreaConfig]]
-1. [[IAreaConfig|IAreaConfig]]
-1. [[IAreaConfig|IAreaConfig]]
-1. [[IAreaConfig|IAreaConfig]]
+1. [[IWurmApi|IWurmApi]]
+1. [[IWurmAssistantDataDirectory|IWurmAssistantDataDirectory]]
+1. [[IPersistentContextProvider|IPersistentContextProvider]]
+1. [[ISoundManager|ISoundManager]]
+1. [[Caliburn Micro|Caliburn Micro]]
+1. [[IMessageBus|IMessageBus]]
+1. [[IDisposable|IDisposable]]
 
 ##### IAreaConfig
 

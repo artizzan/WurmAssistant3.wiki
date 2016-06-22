@@ -90,4 +90,6 @@ However, you are not in any way forced to stick with these conventions. IAreaCon
 
 #### Need more docs? More API's?
 
-Only some of the WA components are available for plugins. However, if you'd like something specific, eg. an API to timers feature, feel free to request! We may be able to work something out.
+Only some of the WA components are available for plugins. However, if you'd like something specific, eg. an API to timers feature, feel free to request! We may be able to work something out. 
+
+Same for docs, if something is unclear or missing, it can be added.

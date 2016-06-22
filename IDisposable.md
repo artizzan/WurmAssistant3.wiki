@@ -1,0 +1,3 @@
+While not part of Wurm Assistant API itself, IDisposable is smartly handled by Kernel and is a perfect way to run some "on application closing" code.
+
+Kernel handles the order of disposing all references, so you are (mostly) safe to call any other API's within Dispose, those objects have not yet been cleaned up! Why "mostly"? I'm assuming you are only using constructor injection. For other kinds, your mileage may vary.

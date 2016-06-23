@@ -1,14 +1,14 @@
 #### What is a Wurm Assistant Plugin?
 
-Wurm Assistant's core features are part of the application itself. So you could just add another [[Area|Area]] to the source code and compile your own special version of Wurm Assistant.
+Right now, Wurm Assistant's core features are part of the application itself. Earlier on, it was only possible to clone the repo, modify the source code and compile a special version of Wurm Assistant.
 
-However, there is also a special plugin loading system, which will runtime-load any DLL's from folders under:
+Since Wurm Assistant 3.1, there is a new option - a dependency injection powered plugin loading system, which will runtime-load any DLL's from folders under:
 
 [[Data Directory|Data Directory]]\\Plugins\\\*\\*.dll
 
-This enables you to share your plugin, without having to request a pull on the master github repository.
+This enables you to share your plugin, without having to ever request a pull on the master github repository.
 
-This guide will show you, how to create such a plugin and how to leverage some handy services provided by the core Wurm Assistant.
+Following guide will show you, how to create such a plugin and how to leverage some handy services provided by the core Wurm Assistant.
 
 #### Getting started
 

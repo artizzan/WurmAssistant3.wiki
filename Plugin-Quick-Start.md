@@ -8,7 +8,7 @@ Since Wurm Assistant 3.1, there is a new option - a dependency injection powered
 
 This enables you to share your plugin, without having to ever request a pull on the master github repository, or mess around with the existing codebase.
 
-Following guide will show you, how to create such a plugin and how to leverage some handy services provided by the core Wurm Assistant.
+Following guide will show you, how to create such a plugin and how to cleanly leverage some handy services provided by the core Wurm Assistant.
 
 #### Getting started
 

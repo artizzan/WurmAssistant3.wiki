@@ -1,6 +1,6 @@
 #### What is a Wurm Assistant Plugin?
 
-Right now, Wurm Assistant's core features are part of the application itself. Earlier on, it was only possible to clone the repo, modify the source code and compile a special version of Wurm Assistant - or make a pull request and wait for official update.
+Before Wurm Assistant 3.1, all features could only be part of the application itself. It was only possible to clone the repo, modify the source code and compile a special version of Wurm Assistant - or make a pull request and wait for official update.
 
 Since Wurm Assistant 3.1, there is a new option - a dependency injection powered plugin loading system, which will runtime-load any DLL's from folders under:
 

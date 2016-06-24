@@ -69,7 +69,7 @@ However, remember to remove this reference before packaging final version of you
 * Your plugin should never directly reference WurmAssistant project.
 * You can use WinForms and WPF, other Gui frameworks may work but are not directly supported.
 
-#### Leveraging Dependency Injection
+#### Using Dependency Injection
 
 Under the hood, Wurm Assistant is powered by Ninject. If you are familiar with dependency injection, you can leverage this. There is a convention in place, which will register into the kernel all types decorated with KernelBindAttribute. Binding can be further customized with KernelHint.
 
@@ -83,7 +83,7 @@ Kernel will bind the decorated class, it's base classes (including abstract) and
 
 However, you are not in any way forced to stick with these conventions. [[IAreaConfig|IAreaConfig]] can be used to customize your bindings as you see fit.
 
-#### Leveraging Wurm Assistant core services
+#### Using Wurm Assistant core services
 
 Here is a list of most important build-in services you may find useful.
 

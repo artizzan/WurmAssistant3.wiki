@@ -23,7 +23,7 @@ Easiest way is by example. There is a sample plugin available within the source,
 
 #### New plugin, step by step
 
-##### Create your plugin library
+##### Create a code library for your plugin
 
 Your first step should be creation of a new C# Code Library. You don't need to follow any special convention to make it work, except to put it under *src\\Apps\\WurmAssistant\\YourAreaName*. Also try to give this assembly some unique name and default namespace, to avoid potential conflicts.
 
@@ -54,6 +54,12 @@ You can have multiple features within one plugin.
 IFeature implementation is minimalistically everything you need from Wurm Assistant to run your plugin! You can use your preferred patterns and libraries to construct whatever you like!
 
 However, Wurm Assistant comes with a few very useful tools to make your life much easier. Consider trying them!
+
+#### Debugging
+
+Nothing non-trivial can be made without debugging. Fortunately debugging a plugin it rather easy, just add a temporary reference to your plugin library from WurmAssistant project itself. By building and starting WurmAssistant, your plugin will load automatically.
+
+However, remember to remove this reference before packaging final version of your plugin and then test the plugin from Plugins directory, to ensure all DLL's load correctly.
 
 #### Avoiding some major headaches
 

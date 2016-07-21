@@ -12,7 +12,7 @@ Following guide will show you, how to create such a plugin and how to cleanly le
 
 #### Getting started
 
-Assuming you have already obtained Visual Studio, cloned the repository, successfully built and launched the app from the source code. 
+Assuming you have already obtained Visual Studio, cloned the repository, successfully built and launched the app from the source code (if not, see the [main readme.md](https://github.com/mdsolver/WurmAssistant3)). 
 
 Easiest way is by example. There is a sample plugin available within the source, at *src\Apps\WurmAssistant\WurmAssistant3.Areas.SamplePlugin*
 
